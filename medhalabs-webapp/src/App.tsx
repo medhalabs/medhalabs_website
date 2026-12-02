@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import "./index.css";
 import Loader from "./Loader";
+import CosmicBackground from "./CosmicBackground";
 import logo from "./assets/medhalabs_logo.png";
 import client1 from "./assets/tsilogo.png";
 import client2 from "./assets/Nesara_Organicslogo.png";
@@ -10,9 +11,9 @@ import client5 from "./assets/medhalabs_logo.png";
 import client6 from "./assets/encoresheetmetallogo.svg";
 import client7 from "./assets/advika_fashion_logo.png";
 import client8 from "./assets/venmox_fintech_logo.png";
-import billinatorIcon from "./assets/billinator_icon.png";
+import billinatorIcon from "./assets/billinator-mark.png";
 import educoreIcon from "./assets/medha_educore_icon.png";
-import syncIcon from "./assets/medha_sync_icon.svg";
+import syncIcon from "./assets/medha-sync-mark.png";
 
 const App: React.FC = () => {
   const [loading, setLoading] = React.useState(true);
@@ -53,6 +54,7 @@ const App: React.FC = () => {
 
   return (
     <>
+      <CosmicBackground />
       {loading && <Loader onComplete={() => setLoading(false)} />}
       <div className={`app-shell${loading ? " app-shell--loading" : ""}`}>
       <div
@@ -145,36 +147,28 @@ const Navbar: React.FC = () => {
   );
 };
 
-const HERO_ORBITS = [
+const HERO_PRODUCTS = [
   {
     num: "01",
     label: "Billinator",
-    cls: "orbit-sphere-1",
-    pos: "orbit-pos-a",
     link: "https://www.billinator.in/",
     icon: billinatorIcon,
   },
   {
     num: "02",
     label: "Medha Sync",
-    cls: "orbit-sphere-4",
-    pos: "orbit-pos-b",
     link: "https://www.medhasync.in",
     icon: syncIcon,
   },
   {
     num: "03",
     label: "Medha EduCore",
-    cls: "orbit-sphere-2",
-    pos: "orbit-pos-c",
     link: "https://www.meducore.in/",
     icon: educoreIcon,
   },
   {
     num: "04",
     label: "Medha AdHub",
-    cls: "orbit-sphere-5",
-    pos: "orbit-pos-d",
     link: "#",
     icon: null,
   },
@@ -210,43 +204,49 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className="hero-orbit">
-          <div className="orbit-lines">
-            <svg viewBox="0 0 400 500" fill="none">
-              <ellipse cx="200" cy="250" rx="160" ry="200" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-              <ellipse cx="200" cy="250" rx="120" ry="160" stroke="rgba(255,255,255,0.04)" strokeWidth="1" transform="rotate(20 200 250)" />
-            </svg>
+        <div className="product-universe" aria-label="The Medha Labs product ecosystem">
+          <div className="product-universe-heading">
+            <span className="product-universe-dot" />
+            <span>The Medhā universe</span>
+            <span className="product-universe-count">04 PRODUCTS</span>
           </div>
-          {HERO_ORBITS.map((item) => {
-            const sphere = (
-              <div className={`orbit-sphere ${item.cls}`}>
-                {item.icon && (
-                  <div className="orbit-badge">
-                    <img src={item.icon} alt={`${item.label} logo`} />
-                  </div>
-                )}
-              </div>
-            );
-            return item.link === "#" ? (
-              <div key={item.num} className={`orbit-item ${item.pos}`}>
-                {sphere}
-                <span className="orbit-num">{item.num}</span>
-                <span className="orbit-label">{item.label}</span>
-              </div>
-            ) : (
-              <a
-                key={item.num}
-                href={item.link}
-                className={`orbit-item ${item.pos}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {sphere}
-                <span className="orbit-num">{item.num}</span>
-                <span className="orbit-label">{item.label}</span>
-              </a>
-            );
-          })}
+          <div className="product-constellation">
+            <svg className="product-connections" viewBox="0 0 500 324" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M125 51 V105 Q125 119 145 119 H222 Q250 119 250 146 M375 51 V105 Q375 119 355 119 H278 Q250 119 250 146 M125 273 V219 Q125 205 145 205 H222 Q250 205 250 178 M375 273 V219 Q375 205 355 205 H278 Q250 205 250 178" />
+            </svg>
+            <div className="product-hub" aria-hidden="true">
+              <img src={logo} alt="" />
+            </div>
+            {HERO_PRODUCTS.map((item) => {
+              const content = (
+                <>
+                  <span className={`product-icon${item.icon ? "" : " product-icon--upcoming"}`}>
+                    {item.icon ? <img src={item.icon} alt="" /> : (
+                      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M6 14H12L25 7V25L12 18H6V14ZM10 18L12 26H17L15 20M25 12L29 10M26 16H30M25 20L29 22" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="product-details">
+                    <span className="product-index">{item.num} / {item.num === "01" ? "BILLING" : item.num === "02" ? "CONNECT" : item.num === "03" ? "EDUCATION" : "GROWTH"}</span>
+                    <span className="product-name">{item.label}</span>
+                    <span className={`product-status${item.link === "#" ? " product-status--upcoming" : ""}`}>
+                      <span />{item.link === "#" ? "In development" : "Live product"}
+                    </span>
+                  </span>
+                  {item.link !== "#" && <span className="product-arrow" aria-hidden="true">↗</span>}
+                </>
+              );
+              return item.link === "#" ? (
+                <div key={item.num} className="product-node product-node--upcoming">{content}</div>
+              ) : (
+                <a key={item.num} href={item.link} className="product-node" target="_blank" rel="noopener noreferrer" aria-label={`Explore ${item.label}`}>
+                  {content}
+                </a>
+              );
+            })}
+          </div>
+          <div className="product-universe-caption"><span />One vision. Connected possibilities.<span /></div>
         </div>
       </div>
     </section>
@@ -328,7 +328,7 @@ const About: React.FC = () => (
 );
 
 const Stats: React.FC = () => (
-  <section className="section" style={{ paddingTop: 0 }}>
+  <section className="section results-section" id="results" style={{ paddingTop: 0 }}>
     <div className="section-header section-header-center">
       <div className="section-badge">Real Results</div>
       <h2 className="section-title">What we've</h2>
@@ -950,7 +950,7 @@ const Founder: React.FC = () => (
                 Email
               </a>
               <a
-                href="https://www.linkedin.com/in/medh%C4%81labs/"
+                href="https://www.linkedin.com/company/medhalabs-in"
                 className="connect-link"
                 target="_blank"
                 rel="noreferrer"
@@ -1375,7 +1375,7 @@ const Footer: React.FC = () => (
           </a>
           <a
             className="footer-link"
-            href="https://www.linkedin.com/in/medh%C4%81labs/"
+            href="https://www.linkedin.com/company/medhalabs-in"
             target="_blank"
             rel="noreferrer"
           >
