@@ -1,10 +1,15 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App path={document.documentElement.dataset.path ?? window.location.pathname} />
+  </StrictMode>
 )
+
+// Built pages arrive with their HTML in place; the dev server starts empty.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

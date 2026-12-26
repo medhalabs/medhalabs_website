@@ -2,18 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/medhalabs_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Medhā Labs - Software development, digital marketing & branding studio. We build reliable web applications and help businesses grow their digital presence." />
-    <meta name="keywords" content="software development, web applications, React, TypeScript, Python, digital marketing, branding, SEO" />
-    <meta name="author" content="Medhā Labs" />
-    <meta property="og:title" content="Medhā Labs - Intelligence.Innovation.Impact" />
-    <meta property="og:description" content="Software development & digital marketing studio that designs, builds, and promotes robust web applications." />
-    <meta property="og:type" content="website" />
-    <title>Medhā Labs - Software Development & Digital Marketing Studio</title>
+    <!--head-->
+    <title>Medhā Labs</title>
+    <!--/head-->
+    <meta name="theme-color" content="#050713" />
+    <link rel="icon" type="image/png" href="/medhalabs_logo.png" />
+    <script>
+      document.documentElement.classList.add("js");
+      // The opening animation: homepage only, once per visit, never for reduced motion.
+      try {
+        if (location.pathname === "/" && !location.hash && !sessionStorage.getItem("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          sessionStorage.setItem("intro", "1");
+          document.documentElement.classList.add("intro");
+        }
+      } catch { /* storage is off: skip it */ }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&text=0123456789&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
