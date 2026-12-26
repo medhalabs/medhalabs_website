@@ -31,6 +31,13 @@ export const ROUTES: RouteInfo[] = [
       "Click a figure and see the records behind it. How we built AWF Analytics for an Australian manufacturer, with a working demo and a test of 77 figures.",
   },
   {
+    path: "/iswot-adhub/",
+    crumb: "iSwot AdHub",
+    title: "Run Your Ad Accounts From One Place | iSwot AdHub by Medhā Labs",
+    description:
+      "How we built iSwot AdHub: one workspace for Facebook, Instagram, WhatsApp, Google and YouTube ads, where nothing spends until you approve it. Try the demo.",
+  },
+  {
     path: "/ai-development/",
     crumb: "AI development",
     title: "AI Development Company in Bangalore | Medhā Labs",

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import LineCanvas from "../line/LineCanvas";
 import StringRule from "../components/StringRule";
 import Timeline from "../components/Timeline";
+import { AdHubProof } from "../components/AdHubProof";
 import { FigureProof } from "../components/FigureProof";
 import { ProofPicker } from "../components/SketchProof";
 import { VenmoxProof } from "../components/VenmoxProof";
@@ -36,6 +37,15 @@ const FEATURES: Feature[] = [
     detail: "On 26 December 2026 we tested 77 figures on a copy of order data from Encore Sheet Metal, whose dashboards run on the same software. All 267 checks that had records to work from agreed.",
     link: { href: "/awf-analytics/", label: "See the test and how we measured it" },
     visual: <FigureProof />,
+  },
+  {
+    field: "Marketing",
+    client: "iSwot Tech",
+    title: "One ad, many platforms. No spend until you approve.",
+    text: "iSwot AdHub is one workspace for Facebook, Instagram, WhatsApp, Google and YouTube ads. Write an ad once, split the budget and publish it paused. It starts spending only when someone approves it.",
+    detail: "Ask how the ads are doing in plain English and it answers from the account’s own data. It runs on AdMedha, our own ad platform. Built with Next.js, FastAPI, PostgreSQL and Gemini.",
+    link: { href: "/iswot-adhub/", label: "Try the full demo" },
+    visual: <AdHubProof />,
   },
   {
     field: "Advertising",
@@ -86,7 +96,7 @@ const Home = () => (
         {PRODUCTS.map((p) => (
           <li key={p.name} className={p.live ? "" : "is-upcoming"} data-reveal>
             <span className="product-icon">
-              {p.icon ? <img src={p.icon} alt="" loading="lazy" /> : <span aria-hidden="true">Ad</span>}
+              {p.icon ? <img src={p.icon} alt="" loading="lazy" /> : <span className="product-mark" aria-hidden="true">M</span>}
             </span>
             <h3>{p.link ? <a href={p.link} target="_blank" rel="noopener">{p.name}</a> : p.name}</h3>
             <p>{p.text}</p>
@@ -112,7 +122,7 @@ const Home = () => (
     <section className="section" id="projects">
       <div className="wrap section-head" data-reveal>
         <h2>Problems clients handed us</h2>
-        <p className="lead">Four different problems, and what we built for each.</p>
+        <p className="lead">Five different problems, and what we built for each.</p>
       </div>
       <div className="wrap features">
         {FEATURES.map((f) => (

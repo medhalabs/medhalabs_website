@@ -134,10 +134,11 @@ export const PRODUCTS: Product[] = [
     link: "https://www.meducore.in/",
   },
   {
-    name: "Medhā AdHub",
-    text: "Google, Meta, TikTok and LinkedIn ad campaigns, managed from one dashboard.",
-    status: "In development",
-    live: false,
+    name: "AdMedha",
+    text: "Facebook, Instagram, WhatsApp, Google and YouTube ads, managed from one dashboard.",
+    status: "In beta",
+    live: true,
+    link: "https://admedha.com",
   },
 ];
 
@@ -266,8 +267,8 @@ export const MILESTONES: Milestone[] = [
     period: "AI pipeline",
     title: "iSwot Tech — AI Ad Analytics",
     text:
-      "Newly signed: an AI-driven advertising analytics platform for iSwot Tech.",
-    tags: ["AI", "Signed", "Analytics"],
+      "iSwot AdHub, a workspace for iSwot Tech's Facebook, Instagram, WhatsApp, Google and YouTube ads, with plain-English answers about results. It runs on our own AdMedha platform.",
+    tags: ["AI", "AdMedha", "Analytics"],
   },
   {
     year: "2026",

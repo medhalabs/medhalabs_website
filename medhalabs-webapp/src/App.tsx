@@ -8,6 +8,7 @@ import Loader from "./Loader";
 import AiDevelopment from "./pages/AiDevelopment";
 import AwfAnalytics from "./pages/AwfAnalytics";
 import Home from "./pages/Home";
+import IswotAdHub from "./pages/IswotAdHub";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
 import SheetMetal from "./pages/SheetMetal";
@@ -18,6 +19,7 @@ const PAGES: Record<string, FC> = {
   "/": Home,
   "/ai-for-sheet-metal/": SheetMetal,
   "/awf-analytics/": AwfAnalytics,
+  "/iswot-adhub/": IswotAdHub,
   "/ai-development/": AiDevelopment,
   "/web-development-bangalore/": WebDevelopment,
   "/privacy/": Privacy,

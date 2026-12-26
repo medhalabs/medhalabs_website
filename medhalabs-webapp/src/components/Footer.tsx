@@ -20,6 +20,7 @@ const Footer = () => (
       <nav aria-label="Case studies">
         <h2>Case studies</h2>
         <a href="/awf-analytics/">Dashboards you can check</a>
+        <a href="/iswot-adhub/">Ads in one workspace</a>
         <a href="/ai-for-sheet-metal/">Reading hand sketches</a>
       </nav>
       <nav aria-label="Products">
